@@ -1,0 +1,212 @@
+[
+  {
+    "level": "easy",
+    "question": "How many customers are there?",
+    "predicted_sql": "SELECT COUNT(*) FROM Customer",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 artists have the most albums?",
+    "predicted_sql": "SELECT Artist.Name, COUNT(Album.AlbumId) FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId GROUP BY Artist.ArtistId ORDER BY COUNT(Album.AlbumId) DESC LIMIT 5",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which customers have spent more than 40 dollars in total?",
+    "predicted_sql": "SELECT c.FirstName, c.LastName\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.CustomerId, c.FirstName, c.LastName\nHAVING SUM(i.Total) > 40",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "How many artists are in the music library?",
+    "predicted_sql": "SELECT COUNT(*) FROM Artist",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "How many albums are there?",
+    "predicted_sql": "SELECT COUNT(*) FROM Album",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "How many tracks are available?",
+    "predicted_sql": "SELECT COUNT(*) FROM Track",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "How many customers are from Brazil?",
+    "predicted_sql": "SELECT COUNT(*) FROM Customer WHERE Country = 'Brazil'",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "Which 5 tracks are the longest?",
+    "predicted_sql": "SELECT Name, Milliseconds FROM Track ORDER BY Milliseconds DESC LIMIT 5",
+    "correct": false,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "What is the average price of a track?",
+    "predicted_sql": "SELECT AVG(UnitPrice) FROM Track",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "How many invoices are there?",
+    "predicted_sql": "SELECT COUNT(*) FROM Invoice",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 artists have the most tracks?",
+    "predicted_sql": "SELECT Artist.Name, COUNT(Track.TrackId) FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId GROUP BY Artist.ArtistId ORDER BY COUNT(Track.TrackId) DESC LIMIT 5",
+    "correct": false,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "How many albums does each artist have?",
+    "predicted_sql": "SELECT T1.Name, COUNT(T2.AlbumId) FROM Artist AS T1 JOIN Album AS T2 ON T1.ArtistId = T2.ArtistId GROUP BY T1.ArtistId",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "How many tracks are in each album?",
+    "predicted_sql": "SELECT Album.Title, COUNT(Track.TrackId) FROM Album JOIN Track ON Album.AlbumId = Track.AlbumId GROUP BY Album.AlbumId, Album.Title",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 countries have the most customers?",
+    "predicted_sql": "SELECT Country, COUNT(*) FROM Customer GROUP BY Country ORDER BY COUNT(*) DESC LIMIT 5",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "What is the total sales amount for each country?",
+    "predicted_sql": "SELECT Invoice.BillingCountry, SUM(Invoice.Total) FROM Invoice GROUP BY Invoice.BillingCountry",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 genres have the most tracks?",
+    "predicted_sql": "SELECT T1.Name, COUNT(T2.TrackId) FROM Genre AS T1 JOIN Track AS T2 ON T1.GenreId = T2.GenreId GROUP BY T1.GenreId ORDER BY COUNT(T2.TrackId) DESC LIMIT 5",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "What is the average track price in each genre?",
+    "predicted_sql": "SELECT T1.Name, AVG(T2.UnitPrice) FROM Genre AS T1 JOIN Track AS T2 ON T1.GenreId = T2.GenreId GROUP BY T1.GenreId",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 employees support the most customers?",
+    "predicted_sql": "SELECT T1.FirstName, T1.LastName, COUNT(T2.CustomerId) AS CustomerCount FROM Employee AS T1 INNER JOIN Customer AS T2 ON T1.EmployeeId = T2.SupportRepId GROUP BY T1.EmployeeId ORDER BY CustomerCount DESC LIMIT 5",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "How many invoices does each customer have?",
+    "predicted_sql": "SELECT T1.FirstName, T1.LastName, COUNT(T2.InvoiceId) FROM Customer AS T1 INNER JOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId GROUP BY T1.CustomerId",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "Which 5 playlists contain the most tracks?",
+    "predicted_sql": "SELECT T1.Name, COUNT(T2.TrackId) AS TrackCount FROM Playlist AS T1 JOIN PlaylistTrack AS T2 ON T1.PlaylistId = T2.PlaylistId GROUP BY T1.PlaylistId, T1.Name ORDER BY TrackCount DESC LIMIT 5",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "What is the total quantity of tracks sold?",
+    "predicted_sql": "SELECT SUM(Quantity) FROM InvoiceLine",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "medium",
+    "question": "What is the total revenue from each genre?",
+    "predicted_sql": "SELECT T2.Name, SUM(T1.UnitPrice * T1.Quantity) FROM InvoiceLine AS T1 INNER JOIN Track AS T3 ON T1.TrackId = T3.TrackId INNER JOIN Genre AS T2 ON T3.GenreId = T2.GenreId GROUP BY T2.GenreId",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which invoices have a total greater than 10 dollars?",
+    "predicted_sql": "SELECT InvoiceId, Total FROM Invoice WHERE Total > 10",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which customers have never made a purchase?",
+    "predicted_sql": "SELECT FirstName, LastName \nFROM Customer \nWHERE CustomerId NOT IN (SELECT CustomerId FROM Invoice);",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which artists have an average track duration longer than 5 minutes in genres other than TV Shows, Sci Fi & Fantasy, and Science Fiction?",
+    "predicted_sql": "SELECT Artist.Name, AVG(Track.Milliseconds) / 60000.0 AS avg_duration_minutes FROM Artist JOIN Album ON Artist.ArtistId = Album.ArtistId JOIN Track ON Album.AlbumId = Track.AlbumId JOIN Genre ON Track.GenreId = Genre.GenreId WHERE Genre.Name NOT IN ('TV Shows', 'Sci Fi & Fantasy', 'Science Fiction') GROUP BY Artist.ArtistId, Artist.Name HAVING AVG(Track.Milliseconds) > 300000",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which customers have spent more than the average amount spent by all customers?",
+    "predicted_sql": "SELECT c.FirstName, c.LastName, SUM(i.Total) AS TotalSpending\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY c.CustomerId, c.FirstName, c.LastName\nHAVING SUM(i.Total) > (\n    SELECT AVG(CustomerTotal)\n    FROM (\n        SELECT SUM(Total) AS CustomerTotal\n        FROM Invoice\n        GROUP BY CustomerId\n    )\n)",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which tracks have never been purchased?",
+    "predicted_sql": "SELECT t.Name FROM Track t WHERE NOT EXISTS (SELECT 1 FROM InvoiceLine il WHERE il.TrackId = t.TrackId)",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which genres have generated more than 100 dollars in sales?",
+    "predicted_sql": "SELECT T2.Name, SUM(T1.UnitPrice * T1.Quantity) AS Sales FROM InvoiceLine AS T1 INNER JOIN Track AS T3 ON T1.TrackId = T3.TrackId INNER JOIN Genre AS T2 ON T3.GenreId = T2.GenreId GROUP BY T2.GenreId HAVING SUM(T1.UnitPrice * T1.Quantity) > 100",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "hard",
+    "question": "Which customers purchased music from more than 5 different genres?",
+    "predicted_sql": "SELECT T1.FirstName, T1.LastName, COUNT(DISTINCT T4.GenreId) AS GenreCount\nFROM Customer AS T1\nJOIN Invoice AS T2 ON T1.CustomerId = T2.CustomerId\nJOIN InvoiceLine AS T3 ON T2.InvoiceId = T3.InvoiceId\nJOIN Track AS T4 ON T3.TrackId = T4.TrackId\nGROUP BY T1.CustomerId, T1.FirstName, T1.LastName\nHAVING COUNT(DISTINCT T4.GenreId) > 5",
+    "correct": true,
+    "error": null
+  },
+  {
+    "level": "easy",
+    "question": "What is the cheapest track price?",
+    "predicted_sql": "SELECT MIN(UnitPrice) FROM Track",
+    "correct": true,
+    "error": null
+  }
+]
