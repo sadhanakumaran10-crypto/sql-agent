@@ -376,7 +376,7 @@ if not st.session_state.history:
             ✦ View results instantly
         </p>
         <p style="color: #94a3b8; margin-bottom: 0;">
-            Enter a question above to get started.
+            Enter a question below to get started.
         </p>
     </div>
     """, unsafe_allow_html=True)
