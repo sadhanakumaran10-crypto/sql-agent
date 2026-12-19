@@ -127,7 +127,8 @@ PROBLEM: {problem}
 Write a corrected SQLite query. Return only the SQL.'''
 
 
-def answer_with_repair(question, db_path='data/chinook.db', max_attempts=3):
+def answer_with_repair(question, db_path='data/chinook.db',
+                       max_attempts=3, max_rows=200):
     schema = get_schema(db_path)
     sql = clean(ask(PROMPT.format(schema=schema, question=question)))
     attempts = []
@@ -143,7 +144,7 @@ def answer_with_repair(question, db_path='data/chinook.db', max_attempts=3):
                 'attempts': attempts
             }
 
-        result = run_query(db_path, sql)
+        result = run_query(db_path, sql, max_rows=max_rows)
         attempts.append({
             'sql': sql,
             'error': result.get('error')
@@ -160,7 +161,23 @@ def answer_with_repair(question, db_path='data/chinook.db', max_attempts=3):
             sql=sql,
             problem=problem
         )))
+CLARIFY_PROMPT = '''Decide if this question can be answered from the schema without guessing.
 
+SCHEMA:
+{schema}
+
+QUESTION: {question}
+
+Reply with exactly CLEAR if it can be answered. Otherwise reply with ASK: followed by one short clarifying question.'''
+
+
+def needs_clarification(question, db_path='data/chinook.db'):
+    reply = ask(CLARIFY_PROMPT.format(
+        schema=get_schema(db_path),
+        question=question
+    )).strip()
+
+    return reply[4:].strip() if reply.startswith('ASK:') else None
 if __name__ == '__main__':
     for q in ['How many customers are there?',
               'Top 5 artists by number of tracks',

@@ -10,8 +10,9 @@ def get_schema(db_path):
         ('table', 'sqlite_%'))]
     parts = []
     for t in tables:
-        cols = cur.execute(f'PRAGMA table_info({t})').fetchall()
-        fks = cur.execute(f'PRAGMA foreign_key_list({t})').fetchall()
+        quoted_t = '"' + t.replace('"', '""') + '"'
+        cols = cur.execute(f'PRAGMA table_info({quoted_t})').fetchall()
+        fks = cur.execute(f'PRAGMA foreign_key_list({quoted_t})').fetchall()
         line = f'TABLE {t} (' + ', '.join(f'{c[1]} {c[2]}' for c in cols) + ')'
         if fks:
             line += '\n  FOREIGN KEYS: ' + '; '.join(f'{f[3]} -> {f[2]}.{f[4]}' for f in fks)
