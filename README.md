@@ -1,58 +1,219 @@
+# ✦ QueryPilot — AI-Powered Text-to-SQL Agent
 
-# Text-to-SQL Agent
+**QueryPilot** is an AI-powered Text-to-SQL agent that converts natural-language questions into executable SQL queries. It uses Google's Gemini API to generate SQL, validates queries for safety, executes them against SQLite databases, and attempts to repair failed queries automatically.
 
-A Python-based Text-to-SQL agent that converts natural-language questions into SQLite queries using the Chinook music-store database.
+Ask questions in plain English. QueryPilot handles the SQL.
+## 📸 Application Preview
 
-## Features
+![QueryPilot Dashboard](screenshots/querypilot-dashboard.png)
 
-- Converts natural-language questions into SQL.
-- Uses the Gemini API for SQL generation.
-- Validates SQL queries to allow only safe SELECT statements.
-- Includes a self-repair loop for failed SQL queries.
-- Asks clarification questions when user requests are ambiguous.
-- Provides a Streamlit web interface to interact with the agent.
-- Supports multiple SQLite databases:
-  - Chinook (Music Store)
-  - Northwind (Orders and Products)
-- Users can switch databases through the Streamlit dropdown.
-- Tested simple queries, sorting, aggregation, and multi-table joins on both databases.
+## 🚀 Features
 
-## Evaluation Results
+- **Natural Language to SQL:** Convert everyday questions into SQL queries.
+- **AI-Powered SQL Generation:** Uses Google's Gemini API.
+- **SQL Safety Validation:** Uses SQLGlot to allow safe SELECT queries and block database modifications.
+- **Self-Repair Agent:** Detects failed SQL queries and attempts to correct them.
+- **Clarification Handling:** Asks follow-up questions when requests are ambiguous.
+- **Multiple Databases:** Switch between built-in databases.
+- **Custom Database Upload:** Upload your own SQLite databases (`.db`, `.sqlite`, `.sqlite3`).
+- **Interactive Dashboard:** Explore results through a Streamlit web interface.
+- **Query Results:** View generated SQL, execution results, and repair attempts.
 
-| Evaluation | Score | Accuracy |
+## 🗄️ Supported Databases
+
+QueryPilot includes two built-in sample databases:
+
+| Database | Description |
+|---|---|
+| Chinook | Music store, customers, artists, albums and invoices |
+| Northwind | Orders, customers, products and suppliers |
+
+You can also upload your own SQLite database.
+
+**Upload restrictions:**
+- Supported formats: `.db`, `.sqlite`, `.sqlite3`
+- Maximum file size: 25 MB
+- Uploaded databases are validated before use.
+- Database connections use read-only mode.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core application |
+| Google Gemini API | SQL generation |
+| SQLite | Database engine |
+| SQLGlot | SQL parsing and validation |
+| Streamlit | Web interface |
+| Pandas | Query result handling |
+
+## 🧠 How It Works
+
+1. User enters a question in natural language.
+2. QueryPilot retrieves the selected database schema.
+3. Gemini generates an SQL query using the schema.
+4. SQLGlot validates the generated query.
+5. The query executes against the SQLite database.
+6. If execution fails, the agent attempts to repair the SQL.
+7. Query results are displayed in the Streamlit interface.
+
+## 🏗️ Project Architecture
+
+```text
+QueryPilot/
+│
+├── agent/
+│   ├── agent.py       # Agent and self-repair logic
+│   ├── executor.py    # Safe SQL execution
+│   ├── guard.py       # SQL validation
+│   ├── llm.py         # Gemini integration
+│   ├── schema.py      # Database schema extraction
+│   └── upload.py      # SQLite upload validation
+│
+├── data/
+│   ├── chinook.db
+│   └── northwind.db
+│
+├── eval/
+│   ├── questions.py
+│   ├── run_eval.py
+│   └── check_questions.py
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+## 📊 Evaluation Results
+
+QueryPilot was evaluated using 30 test questions on the Chinook database.
+
+| Evaluation | Correct | Accuracy |
 |---|---:|---:|
 | Baseline | 29/30 | 97% |
 | With self-repair | 28/30 | 93% |
 
-The self-repair loop did not improve accuracy in this evaluation.
+**Observation:** The self-repair loop did not improve accuracy in this evaluation. This highlights that adding an agentic repair mechanism does not automatically guarantee better results.
 
-## Failure Analysis
+### Failure Analysis
 
 Two questions were marked incorrect in the repair evaluation.
 
-### 1. Extra output columns
+**1. Incorrect output columns**
 
-**Example:** Which 5 tracks are the longest?
+Example: Which 5 tracks are the longest?
 
-- Expected SQL returns only the track name.
-- Predicted SQL returns the track name and milliseconds.
-- Cause: The agent included an unnecessary output column.
+- Expected: Track name only.
+- Predicted: Track name and milliseconds.
+- Cause: An unnecessary output column was included.
 
-**Category:** Incorrect output columns.
+**2. Missing secondary sorting**
 
-### 2. Missing secondary sorting
+Example: Which 5 artists have the most tracks?
 
-**Example:** Which 5 artists have the most tracks?
+- Expected: Track count descending, followed by artist name ascending.
+- Predicted: Track count descending only.
+- Cause: Missing alphabetical tie-breaker.
 
-- Expected SQL sorts by track count descending and artist name ascending.
-- Predicted SQL sorts only by track count descending.
-- Cause: The agent omitted the secondary alphabetical sorting condition.
+### Current Limitations
 
-**Category:** Missing tie-breaker in sorting.
-
-## Limitations
-
-- SQL generation can occasionally include unnecessary columns.
+- SQL generation may occasionally include unnecessary columns.
 - Ranking queries may miss secondary sorting conditions.
 - Self-repair does not guarantee improved accuracy.
-- Ambiguous questions require clarification from the user.
+- Ambiguous questions may require clarification.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sadhanakumaran10-crypto/sql-agent.git
+cd sql-agent
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure your Gemini API key
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Never commit your `.env` file or expose your API key publicly.
+
+### 5. Run the application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal.
+
+## 💬 Example Questions
+
+Try asking QueryPilot:
+
+**Chinook**
+- How many customers are there?
+- Show the top 5 artists by number of tracks.
+- What is the average track price?
+- Which country has the most customers?
+
+**Northwind**
+- How many customers are there?
+- Show the top 5 products by unit price.
+- Which customers have placed the most orders?
+
+**Custom databases**
+
+Upload any supported SQLite database and ask questions about its tables and data.
+
+## 🔒 Safety Measures
+
+- Read-only SQLite connections.
+- SQL validation before execution.
+- Only SELECT and UNION queries are permitted.
+- Query execution timeout.
+- Maximum result-row limit.
+- Uploaded database size and format validation.
+
+## 🎯 Project Goals
+
+This project explores how AI agents can interact with structured databases using natural language.
+
+It demonstrates:
+- LLM-powered SQL generation.
+- Database schema understanding.
+- Query validation and execution.
+- Agent self-repair workflows.
+- Evaluation of AI-generated SQL.
+- Dynamic support for user-provided databases.
+
+## 👩‍💻 Author
+
+**Sadhana Kumaran**
+
+Engineering Student | AI & Machine Learning Enthusiast
+
+[GitHub Repository](https://github.com/sadhanakumaran10-crypto/sql-agent)
