@@ -16,7 +16,15 @@ if not key:
 
 client = genai.Client(api_key=key)
 
-MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+try:
+    import streamlit as st
+    MODEL = st.secrets.get(
+        'GEMINI_MODEL',
+        os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+    )
+except Exception:
+    MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+
 
 
 def ask(prompt):
