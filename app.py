@@ -10,7 +10,7 @@ import hashlib
 LIMIT = 10
 
 st.set_page_config(
-    page_title="QueryPilot | AI SQL Agent",
+    page_title="SanaSQL | AI SQL Agent",
     page_icon="✦",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -256,7 +256,7 @@ if 'history' not in st.session_state:
 # -------------------- SIDEBAR --------------------
 
 with st.sidebar:
-    st.markdown("## ✦ QueryPilot")
+    st.markdown("## ✦ SanaSQL")
     st.caption("AI-powered database assistant")
     st.divider()
 
@@ -365,7 +365,7 @@ if not st.session_state.history:
         margin-top: 5px;
         margin-bottom: 30px;
     ">
-        <h3 style="color: #ffffff;">Welcome to QueryPilot ✦</h3>
+        <h3 style="color: #ffffff;">Welcome to SanaSQL ✦</h3>
         <p style="color: #b8c4dc;">
             Your AI-powered database assistant. Ask questions in plain English
             and let AI turn them into SQL queries.
@@ -515,7 +515,7 @@ if ask_clicked:
                             st.download_button(
                                 label="⬇ Download Results as CSV",
                                 data=result_df.to_csv(index=False).encode("utf-8"),
-                                file_name="querypilot_results.csv",
+                                file_name="sanasql_results.csv",
                                 mime="text/csv"
                             )
 
@@ -537,7 +537,7 @@ if ask_clicked:
                     
                     with tab_steps:
                         st.markdown("### 🤖 AI Self-Repair Process")
-                        st.caption("Follow how QueryPilot generated and refined its SQL query.")
+                        st.caption("Follow how SanaSQL generated and refined its SQL query.")
 
                         attempts = out.get('attempts', [])
 
@@ -547,9 +547,9 @@ if ask_clicked:
                                     st.json(attempt)
 
                             if out.get('ok'):
-                                st.success("QueryPilot successfully executed the query.")
+                                st.success("SanaSQL successfully executed the query.")
                             else:
-                                st.error("QueryPilot could not execute the query successfully.")
+                                st.error("SanaSQL could not execute the query successfully.")
 
                         else:
                             st.info("No repair attempts were recorded for this query.")
@@ -608,7 +608,7 @@ if st.session_state.history:
 
 st.markdown("""
 <div class="footer">
-    QueryPilot · AI Text-to-SQL Agent · Built with Streamlit
+    SanaSQL · AI Text-to-SQL Agent · Built with Streamlit
     <br>
     Turning natural language into insights.
 </div>
