@@ -1,8 +1,15 @@
 # ✦ SanaSQL — AI-Powered Text-to-SQL Agent
 
-**SanaSQL** is an AI-powered Text-to-SQL agent that converts natural-language questions into executable SQL queries. It uses Google's Gemini API to generate SQL, validates queries for safety, executes them against SQLite databases, and attempts to repair failed queries automatically.
+<p align="center">
+  <img src="assets/sanasql_logo.png" width="130" alt="SanaSQL Logo">
+</p>
 
-Ask questions in plain English. SanaSQL handles the SQL.
+<p align="center">
+  <strong>Ask questions in plain English. SanaSQL handles the SQL.</strong>
+</p>
+
+SanaSQL is an AI-powered Text-to-SQL agent that converts natural-language questions into executable SQL queries. It uses Google's Gemini API to generate SQL, validates queries for safety, executes them against SQLite databases, and attempts to repair failed queries automatically.
+
 ## 📸 Application Preview
 
 ![SanaSQL Dashboard](screenshots/sanasql-dashboard.png)
@@ -10,14 +17,17 @@ Ask questions in plain English. SanaSQL handles the SQL.
 ## 🚀 Features
 
 - **Natural Language to SQL:** Convert everyday questions into SQL queries.
-- **AI-Powered SQL Generation:** Uses Google's Gemini API.
-- **SQL Safety Validation:** Uses SQLGlot to allow safe SELECT queries and block database modifications.
+- **AI-Powered SQL Generation:** Uses Google's Gemini API to generate SQL from database schemas.
+- **SQL Safety Validation:** Uses SQLGlot to validate queries and block database modifications.
 - **Self-Repair Agent:** Detects failed SQL queries and attempts to correct them.
 - **Clarification Handling:** Asks follow-up questions when requests are ambiguous.
-- **Multiple Databases:** Switch between built-in databases.
+- **Multiple Databases:** Switch between built-in Chinook and Northwind databases.
 - **Custom Database Upload:** Upload your own SQLite databases (`.db`, `.sqlite`, `.sqlite3`).
-- **Interactive Dashboard:** Explore results through a Streamlit web interface.
-- **Query Results:** View generated SQL, execution results, and repair attempts.
+- **Interactive Dashboard:** Explore query results through a Streamlit web interface.
+- **CSV Export:** Download query results as CSV files.
+- **Query History:** Review recent questions during a session.
+- **Session Usage Limit:** Includes a 10-question demo limit per session.
+- **Dark Interface:** Custom-designed dashboard with SanaSQL branding.
 
 ## 🗄️ Supported Databases
 
@@ -31,6 +41,7 @@ SanaSQL includes two built-in sample databases:
 You can also upload your own SQLite database.
 
 **Upload restrictions:**
+
 - Supported formats: `.db`, `.sqlite`, `.sqlite3`
 - Maximum file size: 25 MB
 - Uploaded databases are validated before use.
@@ -46,6 +57,7 @@ You can also upload your own SQLite database.
 | SQLGlot | SQL parsing and validation |
 | Streamlit | Web interface |
 | Pandas | Query result handling |
+| Git & GitHub | Version control |
 
 ## 🧠 How It Works
 
@@ -69,6 +81,12 @@ SanaSQL/
 │   ├── llm.py         # Gemini integration
 │   ├── schema.py      # Database schema extraction
 │   └── upload.py      # SQLite upload validation
+│
+├── assets/
+│   └── sanasql_logo.png
+│
+├── screenshots/
+│   └── sanasql-dashboard.png
 │
 ├── data/
 │   ├── chinook.db
@@ -100,7 +118,7 @@ SanaSQL was evaluated using 30 test questions on the Chinook database.
 
 ### Failure Analysis
 
-Two questions were marked incorrect in the repair evaluation.
+Two questions were marked incorrect in the self-repair evaluation.
 
 **1. Incorrect output columns**
 
@@ -110,18 +128,18 @@ Example: Which 5 tracks are the longest?
 - Predicted: Track name and milliseconds.
 - Cause: An unnecessary output column was included.
 
-**2. Missing secondary sorting**
+**2. Incorrect GROUP BY clause**
 
 Example: Which 5 artists have the most tracks?
 
-- Expected: Track count descending, followed by artist name ascending.
-- Predicted: Track count descending only.
-- Cause: Missing alphabetical tie-breaker.
+- Expected: Artist name and track count, grouped correctly.
+- Predicted: The generated SQL did not include the artist name in the `GROUP BY` clause.
+- Cause: Incomplete grouping logic in the generated SQL.
 
 ### Current Limitations
 
 - SQL generation may occasionally include unnecessary columns.
-- Ranking queries may miss secondary sorting conditions.
+- Grouping queries may require more precise column handling.
 - Self-repair does not guarantee improved accuracy.
 - Ambiguous questions may require clarification.
 
@@ -175,12 +193,14 @@ Open the local URL displayed in your terminal.
 Try asking SanaSQL:
 
 **Chinook**
+
 - How many customers are there?
 - Show the top 5 artists by number of tracks.
 - What is the average track price?
 - Which country has the most customers?
 
 **Northwind**
+
 - How many customers are there?
 - Show the top 5 products by unit price.
 - Which customers have placed the most orders?
@@ -203,6 +223,7 @@ Upload any supported SQLite database and ask questions about its tables and data
 This project explores how AI agents can interact with structured databases using natural language.
 
 It demonstrates:
+
 - LLM-powered SQL generation.
 - Database schema understanding.
 - Query validation and execution.
@@ -217,3 +238,9 @@ It demonstrates:
 Engineering Student | AI & Machine Learning Enthusiast
 
 [GitHub Repository](https://github.com/sadhanakumaran10-crypto/sql-agent)
+
+---
+
+<p align="center">
+  <strong>✦ SanaSQL — Turning Natural Language into Insights.</strong>
+</p>
