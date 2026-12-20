@@ -1,11 +1,11 @@
-# ✦ QueryPilot — AI-Powered Text-to-SQL Agent
+# ✦ SanaSQL — AI-Powered Text-to-SQL Agent
 
-**QueryPilot** is an AI-powered Text-to-SQL agent that converts natural-language questions into executable SQL queries. It uses Google's Gemini API to generate SQL, validates queries for safety, executes them against SQLite databases, and attempts to repair failed queries automatically.
+**SanaSQL** is an AI-powered Text-to-SQL agent that converts natural-language questions into executable SQL queries. It uses Google's Gemini API to generate SQL, validates queries for safety, executes them against SQLite databases, and attempts to repair failed queries automatically.
 
-Ask questions in plain English. QueryPilot handles the SQL.
+Ask questions in plain English. SanaSQL handles the SQL.
 ## 📸 Application Preview
 
-![QueryPilot Dashboard](screenshots/querypilot-dashboard.png)
+![SanaSQL Dashboard](screenshots/sanasql-dashboard.png)
 
 ## 🚀 Features
 
@@ -21,7 +21,7 @@ Ask questions in plain English. QueryPilot handles the SQL.
 
 ## 🗄️ Supported Databases
 
-QueryPilot includes two built-in sample databases:
+SanaSQL includes two built-in sample databases:
 
 | Database | Description |
 |---|---|
@@ -50,7 +50,7 @@ You can also upload your own SQLite database.
 ## 🧠 How It Works
 
 1. User enters a question in natural language.
-2. QueryPilot retrieves the selected database schema.
+2. SanaSQL retrieves the selected database schema.
 3. Gemini generates an SQL query using the schema.
 4. SQLGlot validates the generated query.
 5. The query executes against the SQLite database.
@@ -60,7 +60,7 @@ You can also upload your own SQLite database.
 ## 🏗️ Project Architecture
 
 ```text
-QueryPilot/
+SanaSQL/
 │
 ├── agent/
 │   ├── agent.py       # Agent and self-repair logic
@@ -89,7 +89,7 @@ QueryPilot/
 
 ## 📊 Evaluation Results
 
-QueryPilot was evaluated using 30 test questions on the Chinook database.
+SanaSQL was evaluated using 30 test questions on the Chinook database.
 
 | Evaluation | Correct | Accuracy |
 |---|---:|---:|
@@ -172,7 +172,7 @@ Open the local URL displayed in your terminal.
 
 ## 💬 Example Questions
 
-Try asking QueryPilot:
+Try asking SanaSQL:
 
 **Chinook**
 - How many customers are there?
